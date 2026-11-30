@@ -103,7 +103,12 @@ equivalent footer, even when another filing skill or historical PR includes it.
 Support material failure and validation claims with a screenshot of the actual
 logs/query results, a source link, or the exact query or command needed to
 retrieve the evidence. Include the environment, client predicate, and relevant
-time window. For SQL, identify the database/schema context. Keep the evidence
+time window. In Snowflake SQL, fully qualify every table as
+`DATABASE.SCHEMA.TABLE`, including both sides of a join. Resolve database names
+from source or explicit user confirmation; never assume the worksheet's current
+database (for example, use `PL_DATA_STUDIO.DATA_EXPLORER.TENANTS`, not just
+`DATA_EXPLORER.TENANTS`). If a database is unresolved, label the
+query incomplete rather than presenting it as ready to run. Keep the evidence
 next to the claim with a short explanation of what it proves.
 
 For example, an org-sync conflict can cite the Airflow log showing the org-create
