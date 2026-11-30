@@ -3,7 +3,7 @@ package kposizing
 func inventoryRef() ProvenanceRef {
 	return ProvenanceRef{
 		Repository: "qtwo_bench",
-		File:       "src/workspaces/data_engineering/skills/prod-support/scripts/build_kpo_size_notebook.py",
+		File:       "src/workspaces/data_engineering/skills/actions/prod-support/scripts/build_kpo_size_notebook.py",
 		Symbol:     "JOB_SOURCES",
 	}
 }

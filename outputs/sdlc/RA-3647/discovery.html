@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Texas Heritage Data Explorer: discovery</title>
+  <style>
+    body { max-width: 54rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; color: #182330; }
+    a { color: #174d9b; } code { overflow-wrap: anywhere; }
+    section { margin-block: 2rem; } li { margin-block: .5rem; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Texas Heritage National Bank: Data Explorer</h1>
+  <p>Discovery completed November 30, 2026. Runtime provisioning is unverified.</p>
+</header>
+<main>
+  <section>
+    <h2>What we found</h2>
+    <p>The client-list change is already merged in
+      <a href="https://github.com/precisionlender/di-pipelines/pull/3043">PR 3043 for RA-3647</a>.
+      The local checkout was behind remote master. No additional client-list edit is indicated.</p>
+    <p>The client ID matches Texas Heritage National Bank. Local production metadata
+      places the client in a shared US group. The target environment still needs confirmation.</p>
+  </section>
+  <section>
+    <h2>How provisioning works</h2>
+    <ol>
+      <li>The deployed client list and environment metadata select the client.</li>
+      <li>Org sync creates the ThoughtSpot org, groups, roles, and Snowflake tenant mapping.</li>
+      <li>The GitLab infrastructure workflow creates the client Snowflake role and org connection.</li>
+      <li>Version-control setup maps the connection and configures the org's content branch.</li>
+      <li>Copy templates only to the new org and confirm client data is available.</li>
+      <li>Kausik creates the requested user and confirms access, as assigned in the ticket.</li>
+    </ol>
+    <p>The existing secure views use the tenant mapping and Snowflake connection role
+      to restrict client data. A usable org therefore needs both application setup
+      and a working data connection.</p>
+  </section>
+  <section>
+    <h2>Why the next step is verification</h2>
+    <p>A merged client-list change does not prove deployment, org creation, data
+      availability, or access. Check those before repeating provisioning.</p>
+    <p>The runbook warns that the broad content-sync DAG can overwrite existing
+      client customizations. Use an owner-reviewed copy scoped to the new org.
+      Its old backfill instructions also do not match current source.</p>
+    <p>Before execution, inspect any existing tenant with a missing org mapping:
+      source review found that the org-sync update method uses its insert collection.</p>
+  </section>
+  <section>
+    <h2>How completion should be checked</h2>
+    <p>Confirm one active client-to-org mapping, the correct Snowflake role and connection,
+      required content and data, and the requested user's access. Test that the client role
+      cannot see another client's rows. Live checks and provisioning have not been run.</p>
+  </section>
+  <section>
+    <h2>Verify the evidence</h2>
+    <ul>
+      <li><a href="https://qtwo.atlassian.net/browse/RA-3647">Ticket and user-provisioning ownership</a></li>
+      <li><a href="https://qtwo.atlassian.net/wiki/spaces/DI/pages/16868413/New+Data+Explorer+Client+Org+Provisioning+Guide">Internal provisioning guide and content-sync warning</a></li>
+      <li><a href="https://github.com/precisionlender/di-pipelines/blob/659103ba35d0683a57e74d2b9580c75b9cfe97ad/dag-utils/temp_data_products.py#L205">Pinned client-list source</a></li>
+      <li><a href="https://github.com/precisionlender/di-pipelines/blob/659103ba35d0683a57e74d2b9580c75b9cfe97ad/de-jobs/src/datamart/jobs/data_explorer/sync_orgs_and_groups.py">Pinned org provisioning implementation</a></li>
+      <li><a href="https://developers.thoughtspot.com/docs/orgs">Public reference: ThoughtSpot org isolation</a></li>
+      <li><a href="../../../src/workspaces/data_engineering/investigations/RA-3647-data-explorer/research-plan.md">Local research plan</a></li>
+    </ul>
+  </section>
+</main>
+<footer><p>Read-only discovery. No jobs, deployments, or user changes were performed.</p></footer>
+</body>
+</html>

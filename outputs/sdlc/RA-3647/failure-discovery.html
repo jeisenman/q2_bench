@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Texas Heritage: org-sync failure discovery</title>
+  <style>
+    body { max-width: 54rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; color: #182330; }
+    a { color: #174d9b; } li { margin-block: .6rem; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Why ThoughtSpot org sync failed</h1>
+  <p>Texas Heritage National Bank · RA-3647 · November 30, 2026</p>
+</header>
+<main>
+  <section>
+    <h2>Confirmed evidence</h2>
+    <p>The production org-sync job failed on November 18 while creating the WSFS org,
+      and on November 20 while creating the BankUnited org. Both calls returned
+      HTTP 409 Conflict. Their Snowflake org mapping values were absent in the logs.</p>
+    <p>Texas Heritage was not selected in either attempt. Both attempts predate its
+      November 24 client-list merge. These logs establish a shared provisioning
+      failure; they do not show Texas Heritage's own creation request failing.</p>
+  </section>
+  <section>
+    <h2>What the code does</h2>
+    <ol>
+      <li>Read clients and their org mappings from Snowflake.</li>
+      <li>For each selected client, create an org if the mapping is missing.</li>
+      <li>Stop immediately if a client raises an error.</li>
+      <li>Write mappings only after all clients finish.</li>
+    </ol>
+    <p>A conflict for an existing client can block later clients. A partial failure
+      can also leave an org created in ThoughtSpot without its Snowflake mapping.</p>
+  </section>
+  <section>
+    <h2>Likely cause and remaining uncertainty</h2>
+    <p>An org that already exists without a matching Snowflake mapping is a likely
+      cause of the repeated create conflicts. The server's detailed conflict
+      response and a direct cross-system comparison are still needed to prove it.</p>
+    <p>The source also has an update method that reads the insert collection rather
+      than the update collection. This can leave mappings incomplete, although
+      the inspected failures occur before that method executes.</p>
+  </section>
+  <section>
+    <h2>Next check</h2>
+    <p>Compare the exact production org identities for WSFS, BankUnited, and Texas
+      Heritage with their Snowflake tenant mappings. Confirm the deployed job
+      now selects Texas Heritage. Reconcile proven mismatches before any retry.</p>
+    <p>No failed org-sync attempts were returned after November 24, and no later
+      success was returned through the checked time. This does not prove the current
+      client provisioning state. Browser verification was unavailable because
+      the browser access host did not respond.</p>
+  </section>
+  <section>
+    <h2>Evidence links</h2>
+    <ul>
+      <li><a href="https://airflow-us01.precisionlender.com/dags/thoughtspot_sync_orgs/grid">Production org-sync history</a></li>
+      <li><a href="https://github.com/precisionlender/di-pipelines/blob/659103ba35d0683a57e74d2b9580c75b9cfe97ad/de-jobs/src/datamart/jobs/data_explorer/sync_orgs_and_groups.py#L360">Source: org creation and delayed mapping writes</a></li>
+      <li><a href="https://github.com/precisionlender/di-pipelines/pull/3043">Texas Heritage client-list change</a></li>
+      <li><a href="https://qtwo.atlassian.net/wiki/spaces/DI/pages/16868413/New+Data+Explorer+Client+Org+Provisioning+Guide">Provisioning guide</a></li>
+      <li><a href="../../../src/workspaces/data_engineering/investigations/RA-3647-data-explorer/research-plan.md">Local research plan and reproduction steps</a></li>
+    </ul>
+  </section>
+</main>
+<footer><p>Read-only investigation. No code, mappings, orgs, or jobs were changed.</p></footer>
+</body>
+</html>

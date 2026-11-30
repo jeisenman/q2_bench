@@ -38,8 +38,9 @@ uv --version
 docker compose version
 ```
 
-Skills live at `src/workspaces/<workspace>/skills/<skill-id>/`; harness copies
-are included in `.claude/skills/` and `.codex/skills/`.
+Data-engineering procedures live in `src/workspaces/data_engineering/skills/actions/`;
+lifecycle skills live in `src/workspaces/data_engineering/skills/sdlc/`.
+Harness copies keep flat paths in `.claude/skills/` and `.codex/skills/`.
 
 ## Common steps
 
@@ -283,7 +284,7 @@ must obtain the approved `dep` skill bundle through the internal channel and
 place it in:
 
 ```text
-src/workspaces/data_engineering/skills/dep/
+src/workspaces/data_engineering/skills/actions/dep/
 .claude/skills/dep/
 .codex/skills/dep/
 ```
@@ -368,7 +369,7 @@ The loop:
 ## Adding a skill
 
 ```text
-src/workspaces/<workspace>/skills/<skill-id>/
+src/workspaces/<workspace>/skills/<group>/<skill-id>/
 ├── skill.yaml        id, workspace, harnesses, MCP tools, env, state files
 ├── SKILL.md          the procedure, using {{SKILL_DIR}} for script paths
 ├── scripts/          helpers the harness runs directly
@@ -378,7 +379,9 @@ src/workspaces/<workspace>/skills/<skill-id>/
     └── codex/        files merged only into .codex/skills/<skill-id>/
 ```
 
-`id` must match the directory name, and must be unique across all workspaces:
+Use `actions` or `sdlc` as the group; draft `sdlc/` stages are not installed.
+
+`id` must match the skill directory name, and must be unique across all workspaces:
 harness skill directories are flat, so two workspaces cannot export the same
 skill name.
 

@@ -5,13 +5,15 @@ description: Test data-engineering changes by finding qualifying source data, ru
 
 # Code Testing
 
-Use this skill when the implementation is ready for test-data selection and
-behavior validation.
+Use this skill for read-only test-data selection during discovery and for
+behavior validation after implementation. The `sdlc-test` skill coordinates
+the Alpha loop; this action owns data qualification and result checks.
 
 This skill does not plan, trigger, approve, poll, retry, or verify deployments.
 When testing requires deployed DAG or job code, load and follow the `deploy`
-skill for the exact repository, commit, and environment. Resume this workflow
-only after `deploy` reports that every required stage succeeded.
+skill for the exact repository, commit, and environment. Qualify source data
+before deployment; resume deployed-code result checks only after `deploy`
+reports that every required stage succeeded.
 
 ## Finding Testing Data
 
@@ -21,7 +23,7 @@ changed job or fields:
 1. Run the static candidate index first:
 
    ```bash
-   uv run python .codex/skills/code-test/scripts/alpha_data_candidates.py \
+   uv run python {{SKILL_DIR}}/scripts/alpha_data_candidates.py \
      --repository <di-pipelines> \
      --contx-alpha <di-scheduling>/Deployment/ContxMetadata/alpha \
      --field <new-field>
@@ -62,7 +64,7 @@ Staging data is a proposed test candidate. It is not Alpha evidence. Do not sile
 switch environments.
 
 ```bash
-uv run python .codex/skills/code-test/scripts/alpha_data_candidates.py \
+uv run python {{SKILL_DIR}}/scripts/alpha_data_candidates.py \
   --repository <di-pipelines> \
   --contx-alpha <di-scheduling>/Deployment/ContxMetadata/staging \
   --environment staging \
@@ -117,28 +119,30 @@ Loop testing supports two targets:
 - Databricks for bounded branch comparison or notebook-local synthetic input
   testing.
 
-Start both loops by finding qualifying test data and recording why it exercises
-the changed behavior.
+Before either repeated loop, confirm with the user the numeric objective and
+measurement, behavior change, components/dependencies, and required connections.
+Record authorized actions, iteration limits, and stop conditions. Start by
+finding qualifying test data and recording why it exercises the changed behavior.
 
 ### Alpha loop
 
-For every commit that is ready to test:
+Use [sdlc-test](../../sdlc/test/SKILL.md) as the Alpha loop coordinator.
+It owns the confirmed objective, data plan, iteration state, Slack coordination,
+isolated kubectl execution plan, and stop conditions. This action supplies
+qualifying data and result checks; `deploy` owns all deployment operations.
 
-1. Load and invoke `deploy` with the exact commit and Alpha environment.
-2. Wait for `deploy` to report every required stage successful for that commit.
-3. Select an Airflow run that started after deployment completed.
-4. Run the smallest producer job that exercises the change and poll it to a
-   terminal state.
-5. Validate the downstream dataset, including schema, row and key counts, and
-   non-null counts for every new field.
-6. On failure, collect the exact deployment, run, task, logs, and input
-   evidence before changing code.
-7. Apply the smallest supported fix and run local static and unit checks.
-8. Commit and push the fix, then invoke `deploy` again for the new commit.
+Qualify inputs before development and deployment. Link the auditable lineage,
+Contx, Azure, and live Alpha schedule evidence. For inadequate data, use the
+[test-data plan](../../sdlc/test/references/test-data-plan.md) and bring
+generation or file-replacement decisions into grilling. Do not mutate inputs
+as part of read-only discovery.
 
-Never reuse a successful deployment from an earlier commit. Continue calling
-`deploy` whenever a new Alpha-testable commit is ready until validation passes
-or the stop condition is reached.
+For each deployed commit, verify successful required stages, choose a new Alpha
+run after deployment, and validate the smallest producer and agreed consumers.
+Record source population, schema, row/key counts, and relevant field values.
+Collect exact input, task, artifact, and bounded failure evidence before handing
+a defect back to implementation. Do not silently commit, push, broaden a rerun,
+or reuse earlier-commit evidence as proof for the current change.
 
 ### Databricks loop
 
@@ -151,8 +155,9 @@ For every commit that is ready to compare:
    non-null counts.
 5. On failure, collect the exact archive commits, notebook runs, logs, and input
    evidence before changing code.
-6. Apply the smallest supported fix and run local static and unit checks.
-7. Commit and push the fix, upload the new commit, and repeat the comparison.
+6. Apply the smallest supported fix and run checks in the permitted environment.
+7. Commit and push only within existing authority, upload the new commit, and
+   repeat the comparison within the agreed limits.
 
 Do not invoke `deploy` for a notebook-only Databricks comparison unless the
 test also requires an environment deployment.

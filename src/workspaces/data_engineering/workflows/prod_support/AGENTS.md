@@ -6,7 +6,7 @@ This package provides the deterministic production-support compatibility
 workflow. Its control flow is fixed: no model chooses the next step.
 
 Interactive live support follows
-[`skills/prod-support`](../../skills/prod-support/SKILL.md), whose Markdown
+[`skills/prod-support`](../../skills/actions/prod-support/SKILL.md), whose Markdown
 procedure composes the Airflow and OMS MCP connectors directly in the current
 agent, with required read-only Chrome inspection of both regional Airflow Task
 Instances pages and the checked-in client UUID lookup JSON for identity

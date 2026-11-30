@@ -1,27 +1,14 @@
 # Data-engineering skills
 
-Baseline procedures the harness runs. Each skill is owned by this workspace and
-generated into `.claude/skills/` and `.codex/skills/` by
-`uv run agentbench sync-skills`.
+The workspace owns skill source in two groups:
 
-Do not edit the generated harness copies. `scripts/check_skills.py` fails when
-they drift from these sources, and reports which file and which command fixes
-it.
+- [`sdlc/`](sdlc/README.md): ticket setup, Factory, and development stage contracts.
+- [`actions/`](actions/README.md): reusable engineering and service procedures.
 
-| Skill | Purpose | Harnesses |
-| --- | --- | --- |
-| `dag-authorship` | Create and review Airflow DAGs, task groups, dependencies, schedules, and job wiring. | claude, codex |
-| `code-test` | Test data-engineering changes with qualifying Alpha source-data evidence. | claude, codex |
-| `deploy` | Plan, execute, and verify approved Alpha data-engineering deployments. | claude, codex |
-| `remote-data` | Build read-only notebooks and query approved remote data endpoints. | claude, codex |
-| `resource-discovery` | Query PrecisionLender Resource Discovery for client and resource metadata. | claude, codex |
-| `benchmark-builder` | Turn a captured trace into a reviewable benchmark case with distractors. | claude, codex |
-| `prod-support` | Discover, triage, and remediate production Airflow failures across US and CA. | claude, codex |
-| `upgrade-dependencies` | Research, implement, and verify Python and container dependency upgrades. | claude, codex |
+Keep one canonical source for each skill. Skill names and flat installation
+paths under `.codex/skills/` and `.claude/skills/` do not change with this layout.
+The retained harness copies are not the canonical source. Draft contracts remain
+uninstalled; moving a skill does not invoke it or grant additional permissions.
 
-`prod-support` was absorbed from `pl-data-plugins` and is now owned here.
-Its `scripts/` run directly; `references/mcp-tools.md` describes the
-`prod-support` MCP server, which is preferred when connected.
-
-See [SETUP.md](../../../../SETUP.md) for the layout of a skill directory and
-the rules the sync enforces.
+See [SETUP.md](../../../../SETUP.md) for supported setup commands. The former
+`sync-skills` command is no longer supported; do not use it to publish changes.

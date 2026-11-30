@@ -18,22 +18,33 @@ The [configuration template](../configurations.yaml.example) maps Airflow
 environments (`alpha`, `staging`, `produs`, `prodca`) to the variable names in
 [`.env.example`](../.env.example). Fill in the matching host, user, and
 password values. The `airflow` MCP uses stdio. Production support combines
-Airflow, Resource Discovery, OMS, and lineage tools; see its [tool reference](../src/workspaces/data_engineering/skills/prod-support/references/mcp-tools.md)
-and [workflow procedure](../src/workspaces/data_engineering/skills/prod-support/SKILL.md).
+Airflow, Resource Discovery, OMS, and lineage tools; see its [tool reference](../src/workspaces/data_engineering/skills/actions/prod-support/references/mcp-tools.md)
+and [workflow procedure](../src/workspaces/data_engineering/skills/actions/prod-support/SKILL.md).
 
 ## Resource Discovery
 
+Connect Resource Discovery when you need to identify a client or find its
+configured data and cloud resources. It can resolve client names, UUIDs, and
+subdomains, and look up environments, databases, storage accounts, DataLake
+accounts, and Azure resource inventory. This is useful before a data
+investigation or support task when you need to confirm the correct client,
+workspace, or resource group.
+
 Set `RESOURCE_DISCOVERY_*` values in `.env` using the approved service
-configuration. Connect the `resource-discovery` stdio MCP. See the
-[Resource Discovery skill](../src/workspaces/data_engineering/skills/resource-discovery/SKILL.md)
-for the operations and required inputs.
+configuration. The API uses Azure AD client credentials and supports
+read-only lookups. Azure inventory lookups also require Azure CLI access to the
+requested subscription. Connect the `resource-discovery` stdio MCP to use the
+discovery tools in your harness. See the
+[Resource Discovery skill](../src/workspaces/data_engineering/skills/actions/resource-discovery/SKILL.md)
+for supported lookups, target selection, required inputs, and credential
+handling.
 
 ## Databricks
 
 Set up [RA preproduction or DE production](../SETUP.md#databricks-tokens),
 including a separate workspace-scoped PAT for each. Configure enablement in
 [`configurations.yaml`](../configurations.yaml.example). Use the
-`remote-data` stdio MCP; the [Databricks guide](../src/workspaces/data_engineering/skills/remote-data/references/DATABRICKS.md)
+`remote-data` stdio MCP; the [Databricks guide](../src/workspaces/data_engineering/skills/actions/remote-data/references/DATABRICKS.md)
 covers target selection, notebook generation, and execution.
 
 ## Snowflake and Cortex
@@ -52,7 +63,7 @@ listed in `.mcp.json` by default.
 
 | Streamable HTTP server | Local endpoint | Tool reference |
 | --- | --- | --- |
-| `prod-support` | `http://127.0.0.1:8765/mcp` | [production-support tools](../src/workspaces/data_engineering/skills/prod-support/references/mcp-tools.md) |
+| `prod-support` | `http://127.0.0.1:8765/mcp` | [production-support tools](../src/workspaces/data_engineering/skills/actions/prod-support/references/mcp-tools.md) |
 | `warehouse` | `http://127.0.0.1:8766/mcp` | [warehouse and Cortex routes](warehouse-environments.md#mcp-routes) |
 | `cortex` sidecar | `http://127.0.0.1:8767/mcp` | [Cortex routes](warehouse-environments.md#mcp-routes) |
 

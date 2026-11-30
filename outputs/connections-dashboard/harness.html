@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Local data engineering connection inventory mock.">
+  <title>Connections · DE Harness</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="harness.html"><span class="brand-mark">de<span>_</span></span><span>DE Harness<small>Engineering workspace</small></span></a>
+    <div class="workspace"><span class="workspace-mark">Q2</span><span>Data Engineering<small>Local workspace</small></span><span class="workspace-menu" aria-hidden="true">⌄</span></div>
+    <div class="nav-caption">WORKSPACE</div>
+    <nav aria-label="Workspace"><a class="nav-item active" href="harness.html" aria-current="page"><span aria-hidden="true">◉</span> Connections <span class="nav-count" id="nav-count"></span></a></nav>
+    <div class="architecture"><div class="nav-caption">HARNESS LAYERS</div><ol><li>Configuration</li><li class="current">Direct CLI connections</li><li>Go CLI</li><li>Go MCP</li><li>DE_HARNESS</li></ol></div>
+    <div class="sidebar-foot"><span class="local-dot"></span><span>Local development<small>Read-only mock</small></span></div>
+  </aside>
+  <main>
+    <header class="topbar"><div>Workspace <span>/</span> <strong>Connections</strong></div><span class="mock-badge">LOCAL MOCK</span></header>
+    <div class="page">
+      <section class="page-heading"><div><div class="eyebrow">INFRASTRUCTURE / ACCESS</div><h1>Connections</h1><p>One place to see where the harness can connect.</p></div><div class="snapshot"><span class="calendar" aria-hidden="true">▦</span><div>Saved connection checks<small>November 24, 2026</small></div></div></section>
+      <div class="notice"><span class="notice-icon" aria-hidden="true">i</span><p><strong>Snapshot, not live monitoring.</strong> These results come from our saved checks. This mock does not sign in, switch environments, or run remote commands.</p></div>
+      <section class="stats" aria-label="Connection summary">
+        <div class="stat"><div class="stat-label">Configured targets<span aria-hidden="true">◎</span></div><div class="stat-value" id="total-count">—</div><p>Across services and environments</p></div>
+        <div class="stat"><div class="stat-label">Verified access<span class="status-symbol verified" aria-hidden="true">✓</span></div><div class="stat-value" id="verified-count">—</div><p>Within the stated check scope</p></div>
+        <div class="stat"><div class="stat-label">Needs attention<span class="status-symbol attention" aria-hidden="true">!</span></div><div class="stat-value" id="attention-count">—</div><p>Unavailable or timed out</p></div>
+        <div class="stat"><div class="stat-label">Not checked<span class="status-symbol unchecked" aria-hidden="true">−</span></div><div class="stat-value" id="unchecked-count">—</div><p>No authenticated read recorded</p></div>
+      </section>
+      <section class="inventory" aria-labelledby="inventory-title">
+        <div class="inventory-heading"><h2 id="inventory-title">Connection inventory</h2><span class="inventory-caption">Explicit targets. Bounded reads.</span></div>
+        <div class="tabs" role="group" aria-label="Filter by status"><button class="tab selected" data-filter="all" aria-pressed="true">All connections <span id="all-tab-count"></span></button><button class="tab" data-filter="attention" aria-pressed="false">Needs attention <span id="attention-tab-count"></span></button><button class="tab" data-filter="unchecked" aria-pressed="false">Not checked <span id="unchecked-tab-count"></span></button></div>
+        <div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search connections…" aria-label="Search connections"></label><label><span class="sr-only">Service</span><select id="service"><option value="all">All services</option></select></label><label><span class="sr-only">Environment</span><select id="environment"><option value="all">All environments</option><option value="production">Production</option><option value="preproduction">Preproduction</option><option value="staging">Staging</option><option value="alpha">Alpha</option><option value="shared">Shared / local</option></select></label></div>
+        <div class="table-scroll"><table><thead><tr><th scope="col">Connection</th><th scope="col">Environment</th><th scope="col">Status</th><th scope="col">Check scope</th><th scope="col"><span class="sr-only">Details</span></th></tr></thead><tbody id="connections"></tbody></table></div>
+        <div id="empty" class="empty" hidden>No connections match these filters.<button id="clear" type="button">Clear filters</button></div>
+        <footer class="table-footer"><span id="result-count" aria-live="polite"></span><span>Credentials and tokens are never displayed.</span></footer>
+      </section>
+      <footer class="page-footer"><span><span class="footer-mark">de_</span> Connection readiness is specific to the resource and operation.</span><span>Direct CLI layer</span></footer>
+    </div>
+  </main>
+  <dialog id="detail-dialog" aria-labelledby="detail-title"><div class="detail-top"><span class="eyebrow">CONNECTION DETAILS</span><button id="close-detail" class="close" aria-label="Close details">×</button></div><div id="detail-content"></div><div class="detail-note">Saved evidence only. No remote check runs when you open this panel.</div></dialog>
+</body>
+</html>

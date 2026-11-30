@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import NoReturn
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-CANONICAL_ROOT = Path("src/workspaces/data_engineering/skills/prod-support")
+CANONICAL_ROOT = Path("src/workspaces/data_engineering/skills/actions/prod-support")
 MIRROR_ROOTS = (
     Path(".codex/skills/prod-support"),
     Path(".claude/skills/prod-support"),

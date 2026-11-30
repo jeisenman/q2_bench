@@ -13,4 +13,4 @@
 - [Databricks outbound targets](data-engineering-outbound.md)
 - [User configuration](user-configuration.md)
 - [Connection setup and MCP endpoints](connections.md)
-- [Databricks operating procedure](../src/workspaces/data_engineering/skills/remote-data/references/DATABRICKS.md)
+- [Databricks operating procedure](../src/workspaces/data_engineering/skills/actions/remote-data/references/DATABRICKS.md)

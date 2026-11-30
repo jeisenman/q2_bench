@@ -1,0 +1,13 @@
+{
+  "name": "Data Engineering",
+  "version": "0.1.0-preview",
+  "mode": "mock",
+  "description": "Declarative fixture for the localhost interface preview.",
+  "capabilities": [
+    {"name": "Configuration", "status": "mock preview", "realExecution": false},
+    {"name": "Integration", "status": "mock preview", "realExecution": false},
+    {"name": "Harness", "status": "mock preview", "realExecution": false}
+  ],
+  "realSecrets": false,
+  "factoryEnabled": false
+}
