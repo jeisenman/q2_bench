@@ -11,9 +11,10 @@ Local MCP visibility
 Run MCP servers with Q2_MCP_DEBUG=1 during local development. Prompts, logs, credentials, and arbitrary production payloads must not be recorded.
 
 Human-facing output
-Hide internal research run IDs, experiment run IDs, attempt run IDs, agent
-digests, trace IDs, and retained metrics (including runtime_duration_seconds)
-from all human-facing views and responses. Keep this metadata in internal
+Never display, quote, or expose internal research, experiment, or attempt run
+IDs; agent digests; trace IDs; or retained metric names and values in any
+human-facing view or response. This applies to UI elements, reports, logs,
+summaries, and tool output shown to a person. Keep this metadata in internal
 records only. Use plain-language status and results in human-facing output.
 
 Runtime restart requirement

@@ -3,7 +3,8 @@
 `research-chat-fixture.ts` presents `00 Chat thread` before Question on research
 detail pages. Its link opens a read-only dialog; a separate button expands the
 initially collapsed inline messages. It is a labelled example, not source
-provenance. It has no transport, persistence or model operations.
+provenance. Its backdrop closes the dialog; clicks inside the dialog keep it
+open. It has no transport, persistence or model operations.
 
 Electron main owns finite fixed-origin research reads and document saves. Preload exposes only
 `semantic.read`, validated `proposals.save`, and `documents.save` mutations; it validates requests and responses. Renderer has no Node or
