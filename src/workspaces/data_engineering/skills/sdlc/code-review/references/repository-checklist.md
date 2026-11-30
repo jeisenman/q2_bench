@@ -18,7 +18,7 @@ to every review. Add other groups only when the changed component requires them.
 
 | Repository | Additional groups and scope |
 | --- | --- |
-| di-pipelines | B–E for data jobs and DAGs; G/M/N for metadata and views; I for deployment; K/O for repair and cleanup |
+| di-pipelines | B–E for data jobs and DAGs; G/M/N/R for ingestion and views; I for deployment; K/O/Q for repair and replay |
 | di-schema-definitions | B/G/M/N for field contracts, generated schemas, and cross-store compatibility |
 | di-scheduling | D, G, I for schedules, client resources, Contx configuration, Helm and deployment ownership |
 | di-pyjobs | F for shared I/O, package compatibility, and bounded buffering; E for diagnostics/resources |
@@ -40,7 +40,7 @@ implementation trees. Use the published ingestion contracts where applicable.
 
 - [ ] A1. Does each accepted criterion map to changed code and a current result, with failed or missing evidence stated?
 - [ ] A2. Do the base/head commits, deployed artifact, dependencies and test evidence describe the same change?
-- [ ] A3. Are changes confined to the agreed components, with accidental files, generated environments and unrelated refactors removed?
+- [ ] A3. Are changes confined to the agreed components, with accidental files removed and required spec synchronization/archiving complete?
 - [ ] A4. Are package ownership and cross-repository prerequisites current, with an explicit delivery order for separately owned work?
 - [ ] A5. Were reviewer replies and later decisions checked before turning a suggestion, bot warning or style preference into a blocker?
 
@@ -64,6 +64,9 @@ Sources: [wrong financial field](https://github.com/precisionlender/di-pipelines
 [column order and version](https://github.com/precisionlender/di-pipelines/pull/2892#discussion_r3471360208),
 [all-null evidence gap](https://github.com/precisionlender/di-pipelines/pull/2689#issuecomment-3308247278).
 The aggregation report is an author claim to reproduce, not independent proof.
+Ordering is a compatibility check only where the published format is positional.
+Do not require physical Snowflake ordinal order when consumers do not use it:
+[withdrawn ordinal fix](https://github.com/precisionlender/di-pipelines/pull/2644#issuecomment-3100415576).
 
 ## C. Historical dates, state and replay
 
@@ -79,11 +82,14 @@ Sources: [historical missing columns, bot candidate](https://github.com/precisio
 [incremental provenance, bot candidate](https://github.com/precisionlender/di-pipelines/pull/3037#discussion_r4486373811).
 Use current lineage and replay contracts; a scoped lineage report is not proof
 of whole-repository coverage or runtime data equivalence.
+Check snapshot refresh independently from history backfill; a job's backfill
+flag may not rebuild the snapshot selected by downstream readers:
+[snapshot refresh contract](https://github.com/precisionlender/di-pipelines/pull/2454#discussion_r1913409053).
 
 ## D. DAG construction and runtime routing
 
 - [ ] D1. Is parse-time configuration separated from runtime client identity, without loop-variable leakage between clients?
-- [ ] D2. Are tenant, environment, region, resource group and delivery eligibility taken from the correct runtime resources?
+- [ ] D2. Do tenant, environment, region, resource group, delivery eligibility and storage paths use the correct runtime resources and current path helpers such as ActivityContextPath?
 - [ ] D3. Do task changes preserve required dependencies, copy tasks and expected graph membership at the affected graph scope?
 - [ ] D4. Are trigger rules, retries, skips and no-data results compatible with the actual operator and downstream completion gates?
 - [ ] D5. Do manual parameters, defaults, task groups and concurrency controls implement the intended scope without excessive parser work?
@@ -97,7 +103,7 @@ Sources: [runtime identity](https://github.com/precisionlender/di-pipelines/pull
 
 ## E. Compute, resources and diagnostic behavior
 
-- [ ] E1. Does the changed resource, timeout or retry setting reach the actual runner and failing I/O operation?
+- [ ] E1. Is Batch/Spark/KPO appropriate for the workload, and does the changed resource, timeout or retry setting reach the actual runner and failing I/O operation?
 - [ ] E2. Are client overrides and defaults preserved, with one affected and one unaffected configuration checked where selection changes?
 - [ ] E3. Are configured resources distinguished from observed usage, with inputs and execution scope stated for sizing evidence?
 - [ ] E4. Are buffering, partitioning and outbound concurrency bounded according to the contract, without silently reducing requested limits?
@@ -275,3 +281,37 @@ Sources: [topic topology](https://github.com/precisionlender/di-eventstreams/pul
 [active placeholder, bot candidate](https://github.com/precisionlender/di-eventstreams/pull/10#discussion_r2984415639),
 [auth-mode harness, bot candidate](https://github.com/precisionlender/di-eventstreams/pull/10#discussion_r2984415742),
 [consumer-scope author reply](https://github.com/precisionlender/di-eventstreams/pull/10#discussion_r3018012401).
+
+## Q. Runtime date chunks and copy scope
+
+- [ ] Q1. Do runtime client/date parameters, rather than parse-time defaults, determine the generated work and rendered job arguments?
+- [ ] Q2. Do short and multi-chunk ranges cover the requested window exactly, with unique tasks, no gaps/overlap and correct end clipping?
+- [ ] Q3. Do downstream tasks wait for every required chunk rather than only the last loop-created task group?
+- [ ] Q4. Are new templates rendered and helper signatures checked on populated runtime paths, with isolated per-loop configuration?
+- [ ] Q5. Does export/copy scope match the real storage layout, including missing DatePartitions, multiple dates and bounded orchestration metadata?
+
+Sources: [runtime-date issue, bot candidate](https://github.com/precisionlender/di-pipelines/pull/2885#discussion_r3374522904),
+[runtime configuration clarification](https://github.com/precisionlender/di-pipelines/pull/2885#discussion_r3374806827),
+[repeated ranges, bot candidate](https://github.com/precisionlender/di-pipelines/pull/2885#discussion_r3350864751),
+[last-group dependency, bot candidate](https://github.com/precisionlender/di-pipelines/pull/2885#discussion_r3350864712),
+[template rendering, bot candidate](https://github.com/precisionlender/di-pipelines/pull/2885#discussion_r3325775342),
+[copy without date folders](https://github.com/precisionlender/di-pipelines/pull/2544#discussion_r2078054796),
+[orchestration payload limit](https://github.com/precisionlender/di-pipelines/pull/2494#discussion_r1981671270).
+
+## R. Ingestion and runner refactors
+
+- [ ] R1. Do old/new generated SQL source expressions, aliases and predicates match, including legacy per-table acronym and digit naming exceptions?
+- [ ] R2. Do overridden lifecycle methods preserve required superclass setup, initialized properties and the actual connection-factory interface?
+- [ ] R3. Do header-driven readers test shuffled, missing and extra columns plus actual string-to-type casts and invalid values?
+- [ ] R4. Does isolated-client target selection fail when required schema/stage configuration is absent, without loading a default shared target?
+- [ ] R5. Are schema and file selection deterministic for equal versions, later same-version corrections, null-bearing duplicates and missing optional metadata?
+
+Sources: [generated SQL comparison](https://github.com/precisionlender/di-pipelines/pull/2585#discussion_r2138612686),
+[legacy naming exception](https://github.com/precisionlender/di-pipelines/pull/2585#discussion_r2141202900),
+[lost base setup](https://github.com/precisionlender/di-pipelines/pull/2585#discussion_r2109957112),
+[cast coverage, bot candidate](https://github.com/precisionlender/di-pipelines/pull/2876#discussion_r3271065593),
+[required isolated schema](https://github.com/precisionlender/di-pipelines/pull/2585#discussion_r2138626334),
+[same-version correction](https://github.com/precisionlender/di-pipelines/pull/2916#issuecomment-4928423909),
+[optional metadata fallback](https://github.com/precisionlender/di-pipelines/pull/2929#discussion_r3632460502).
+Missing target configuration and missing optional tie-break metadata have
+different consequences; validate the failure/fallback rule for each boundary.
