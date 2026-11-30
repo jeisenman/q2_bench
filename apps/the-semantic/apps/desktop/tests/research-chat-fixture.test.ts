@@ -54,7 +54,11 @@ test('chat fixture expands inline and opens the read-only example dialog', () =>
   assert.equal(dialog.querySelector('form, input, textarea, select'), null);
   dialog.querySelector('h2')!.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
   assert.equal(dialog.hasAttribute('open'), true);
-  dialog.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
+  Object.defineProperty(dialog, 'getBoundingClientRect', { value: () => ({ left: 100, right: 500, top: 100, bottom: 400 }) });
+  dialog.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true, clientX: 105, clientY: 105 }));
+  assert.equal(dialog.hasAttribute('open'), true);
+  assert.equal(closes, 0);
+  dialog.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true, clientX: 50, clientY: 150 }));
   assert.equal(closes, 1);
   assert.equal(dialog.hasAttribute('open'), false);
   dialog.showModal();
