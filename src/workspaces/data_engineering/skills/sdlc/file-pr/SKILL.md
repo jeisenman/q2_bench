@@ -100,6 +100,12 @@ equivalent footer, even when another filing skill or historical PR includes it.
 
 ## Evidence for claims
 
+Write evidence for the reviewer, without narrating how it reached the chat.
+Use wording such as "You may find logs showing <failure> in this [run](url)"
+and "To check the underlying reason, run this query." Link the specific run
+when its identity is known. Avoid "supplied logs", "the user provided", and
+similar conversation references. Keep unverified causes conditional.
+
 Support material failure and validation claims with a screenshot of the actual
 logs/query results, a source link, or the exact query or command needed to
 retrieve the evidence. Include the environment, client predicate, and relevant
