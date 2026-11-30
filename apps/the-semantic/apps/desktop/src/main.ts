@@ -1,11 +1,12 @@
 import { app, BrowserWindow, ipcMain, session, net, shell } from 'electron';
 import path from 'node:path';
-import { ReadSchema, readAPI, chatAPI, saveProposalAPI, saveDocumentAPI } from './api.js';
+import { ReadSchema, readAPI, chatAPI, saveProposalAPI, saveDocumentAPI, createAgentAPI } from './api.js';
 import { researchSessionArgument, forwardedResearchSession } from './launch.js';
 
 import { lineageOrigin, readLineage } from './lineage-client.js';
 import { readHelpCenter } from './help-client.js';
 import { PublicArticleURLSchema } from './help-contracts.js';
+import { readGherkin } from './gherkin-source.js';
 import { readKnowledgeSnapshot } from './knowledge-snapshot.js';
 const lineageBase=lineageOrigin(process.env.SEMANTIC_LINEAGE_URL);
 app.setName('The Semantic');
@@ -36,12 +37,18 @@ function createWindow(): void {
   ipcMain.handle('semantic:read', async (event, request: unknown) => {
     if (event.sender !== win.webContents || event.senderFrame !== win.webContents.mainFrame) throw new Error('Untrusted IPC sender.');
     const validated=ReadSchema.parse(request);
+    if(validated.operation==='gherkin.capabilities'||validated.operation==='gherkin.list'||validated.operation==='gherkin.search'||validated.operation==='gherkin.feature')return readGherkin(validated);
     if(validated.operation==='lineage.graph'||validated.operation==='lineage.node')return readLineage(validated,lineageBase,net.fetch);
     if(validated.operation==='knowledge.list'||validated.operation==='knowledge.search'||validated.operation==='knowledge.article')return readKnowledgeSnapshot(validated);
     if(validated.operation==='help.list'||validated.operation==='help.search'||validated.operation==='help.article')return readHelpCenter(validated,net.fetch);
     return readAPI(validated, 'http://127.0.0.1:5056');
   });
   ipcMain.removeHandler('semantic:proposals.save');
+  ipcMain.removeHandler('semantic:agents.create');
+  ipcMain.handle('semantic:agents.create', async (event, payload: unknown) => {
+    if (event.sender !== win.webContents || event.senderFrame !== win.webContents.mainFrame) throw new Error('Untrusted IPC sender.');
+    return createAgentAPI(payload, 'http://127.0.0.1:5056');
+  });
   ipcMain.handle('semantic:proposals.save', async (event, payload: unknown) => {
     if (event.sender !== win.webContents || event.senderFrame !== win.webContents.mainFrame) throw new Error('Untrusted IPC sender.');
     return saveProposalAPI(payload, 'http://127.0.0.1:5056');
