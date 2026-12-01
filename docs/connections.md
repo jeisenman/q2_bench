@@ -44,7 +44,7 @@ handling.
 Set up [RA preproduction or DE production](../SETUP.md#databricks-tokens),
 including a separate workspace-scoped PAT for each. Configure enablement in
 [`configurations.yaml`](../configurations.yaml.example). Use the
-`remote-data` stdio MCP; the [Databricks guide](../src/workspaces/data_engineering/skills/actions/remote-data/references/DATABRICKS.md)
+`remote-data` stdio MCP; the [Databricks guide](../src/workspaces/data_engineering/skills/actions/data-platforms/references/DATABRICKS.md)
 covers target selection, notebook generation, and execution.
 
 ## Snowflake and Cortex

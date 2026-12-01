@@ -118,3 +118,48 @@ null when the latest RA partition predates the opportunity close date.
   inspect the intercepted positional `DatasetUploader`.
 - Application assertion failure: capture the target rows, source partition
   dates, relationship keys, and product types before changing code.
+
+## Sample submission for DE-2675
+
+The [treasury integration notebook](src/workspaces/data_engineering/investigations/de2675_treasury_integration.py)
+checks three intercepted opportunity job outputs and compares field coverage in
+two independently produced RA exports. For reuse, select the jobs, activity
+window, client, and expected checks from the ticket. Review the exact archive
+and shared helper source. Use a Python 3.11+ cluster that supports the archive path and
+has read access to the staging job inputs and both preproduction RA files.
+
+1. Record the archive commit and SHA-256 from the reviewed build. Identify
+   the two immutable export folders, their input window, and which build
+   produced each. Supply the folder names as notebook parameters. The cluster
+   must use its approved storage access configuration.
+2. Import the sample as Python SOURCE to a new workspace path. Export it as
+   SOURCE and compare its cells with the reviewed file. Use this exact path
+   in the submission.
+3. Submit a one-time notebook task with an approved existing cluster. Replace
+   the example values below and save the payload outside the repository.
+
+   ```json
+   {
+     "run_name": "DE-2675 treasury validation",
+     "tasks": [{
+       "task_key": "treasury_validation",
+       "existing_cluster_id": "<approved-cluster>",
+       "timeout_seconds": 3600,
+       "notebook_task": {
+         "notebook_path": "<reviewed-workspace-path>",
+         "base_parameters": {
+           "archive_sha256": "<reviewed-archive-sha256>",
+           "client_id": "<approved-client-uuid>",
+           "before_folder": "<baseline-export-folder>",
+           "after_folder": "<candidate-export-folder>"
+         }
+       }
+     }]
+   }
+   ```
+
+4. Use `databricks jobs submit --json @submission.json`. Check the task state
+   and retrieve the task output with `databricks jobs get-run-output`.
+   Inspect the charts in the notebook run. A successful run establishes job
+   execution and reports measured coverage. Use the ticket's expected results
+   to decide acceptance. An empty export leaves its coverage unverified.

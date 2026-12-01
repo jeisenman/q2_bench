@@ -24,7 +24,7 @@ Alpha loop. Use existing evidence first, then the smallest bounded remote reads.
    scheduled writers might overwrite a fixture. A schedule is not proof of
    completion or data arrival. Treat unknown next-run timing as unknown.
 4. **Inspect Azure data.** Use the resolved Alpha storage targets and declared
-   paths. Follow `code-test`'s candidate selection and `remote-data`'s reviewed
+   paths. Follow `code-test`'s candidate selection and `data-platforms`'s reviewed
    read workflow. Use the static candidate helper only where local execution is
    allowed. Pin client, version, UTC window, file/row limits, and source revision.
    Retain bounded file listings, schema and aggregate population evidence,

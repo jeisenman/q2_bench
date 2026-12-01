@@ -191,7 +191,7 @@ Use this workflow when a `di-pipelines` branch adds or changes dataset fields.
 
 ### 1. Find non-null source evidence
 
-Load and follow the `remote-data` skill for the approved, read-only Databricks
+Load and follow the `data-platforms` skill for the approved, read-only Databricks
 workflow.
 
 Use declarations to trace the source. Do not guess its path:

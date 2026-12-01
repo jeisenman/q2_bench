@@ -193,7 +193,7 @@ protected Researcher implementation trees or create a second semantic service.
 
 Use notebooks only when source inspection cannot answer the question. State
 why remote execution is needed and which hypothesis the output will distinguish.
-Follow the selected `remote-data` target guide. Pin client, environment, dataset
+Follow the selected `data-platforms` target guide. Pin client, environment, dataset
 version, UTC window, row/file limits, and the exact source revision.
 
 Review generated SOURCE before submission; retain its digest internally and

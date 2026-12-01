@@ -3,7 +3,7 @@
 Use OMS for raw, bounded Log Analytics evidence if the exact Airflow task log
 is unavailable, incomplete, or too large. Also use it if the user explicitly
 requests an OMS comparison. Production-support classification is outside the
-`remote-data` skill.
+`data-platforms` skill.
 
 ## Airflow identity maps directly to OMS
 

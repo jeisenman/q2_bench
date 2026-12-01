@@ -30,7 +30,7 @@ not established them.
 - [lineage-review](lineage-review/SKILL.md)
 - [prod-support](prod-support/SKILL.md)
 - [prodscreen](prodscreen/SKILL.md)
-- [remote-data](remote-data/SKILL.md)
+- [data-platforms](data-platforms/SKILL.md)
 - [resource-discovery](resource-discovery/SKILL.md)
 - [review-definitions](review-definitions/SKILL.md)
 - [suggest-definition](suggest-definition/SKILL.md)

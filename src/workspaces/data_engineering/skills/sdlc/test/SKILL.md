@@ -11,7 +11,7 @@ Own the test plan, iteration state, and evidence. The harness owns iteration;
 this skill does not create an agent runtime. Use `code-test` for source-data
 qualification and result checks, `deploy` for deployment, `resource-discovery`
 for client/datastore identity, `explain-lineage` for dependencies, and
-`remote-data` for reviewed bounded reads. Resolve each skill and live tool
+`data-platforms` for reviewed bounded reads. Resolve each skill and live tool
 schema before calling it. Do not invent missing trigger or polling tools.
 
 ## Plan data before implementation
