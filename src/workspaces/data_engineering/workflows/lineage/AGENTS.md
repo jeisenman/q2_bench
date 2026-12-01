@@ -10,6 +10,6 @@ been removed. Use these maintained packages:
 - `mcpapi/lineage*.go`: composition through the existing lineage MCP surface.
 
 Workflow guidance lives in
-`src/workspaces/data_engineering/skills/actions/lineage-review/`. See `docs/lineage.md`
+`src/workspaces/data_engineering/skills/resources/actions/lineage/`. See `docs/lineage.md`
 for source ownership, evidence limits, CLI commands, and runtime selection.
 Do not restore a Python lineage runtime or import protected Researcher code.

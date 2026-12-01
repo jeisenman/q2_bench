@@ -1,0 +1,12 @@
+{
+  "name": "qtwo-bench",
+  "interface": { "displayName": "QTwo Bench" },
+  "plugins": [
+    {
+      "name": "serr",
+      "source": { "source": "local", "path": "./plugins/serr" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

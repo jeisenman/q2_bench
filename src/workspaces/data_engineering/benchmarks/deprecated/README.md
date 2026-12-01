@@ -25,7 +25,7 @@ add-to-benchmark workflow reads a trace, extracts tool-call evidence, and mixes
 in distractors. Retained data enters that flow as an additional evidence
 source, not as an expectation to copy forward.
 
-See [the benchmark-builder skill](../../skills/actions/benchmark-builder/SKILL.md).
+See [the benchmark-builder skill](../../skills/resources/actions/benchmark-builder/SKILL.md).
 
 ## Current contents
 

@@ -1,5 +1,8 @@
 # DE Harness application spec
 
+> The [SERR lifecycle](../src/workspaces/data_engineering/skills/sdlc/README.md)
+> supersedes this document's Factory workflow and command proposals.
+
 Status: draft for review. November 24, 2026.
 
 The [decision spec](harness-decision-spec.md) records accepted user choices.
@@ -209,11 +212,11 @@ preflight stages, then continues toward PR filing within the agreed scope.
 preflight. Reject unresolved placeholders such as `RA-####`. A failed resumed
 stage or stale approval must be resolved; completion does not skip gates.
 The command parser and Codex dispatch remain to be implemented. See the
-[factory skill](../src/workspaces/data_engineering/skills/sdlc/factory/SKILL.md).
+[SERR lifecycle](../src/workspaces/data_engineering/skills/sdlc/README.md).
 
 Each ticket has a dedicated Codex chat and
 `~/ra/<repository>/.worktrees/<ticket-key>`. Use the
-[ticket-worktree skill](../src/workspaces/data_engineering/skills/sdlc/ticket-worktree/SKILL.md).
+[ticket worktree procedure](../src/workspaces/data_engineering/skills/resources/actions/ticket/references/worktree.md).
 Reuse only the exact registered ticket checkout. Do not overwrite dirty work,
 delete existing branches, or perform broad cleanup when creating a checkout.
 

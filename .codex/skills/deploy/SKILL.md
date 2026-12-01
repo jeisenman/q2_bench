@@ -42,7 +42,7 @@ Do not trigger, approve, or retry unrelated Helm, image, DAG, or job stages.
 For `di-pipelines` changes, this skill owns the deployment contract,
 `deployment.md`, component-to-stage mapping, pipeline execution, approvals,
 polling, retries, and deployment verification. After deployment succeeds, use
-the `code-test` skill for source-data qualification, bounded result validation,
+the `test` skill for source-data qualification, bounded result validation,
 and test evidence.
 
 ## Determine scope and prerequisites

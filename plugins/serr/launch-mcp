@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if ! workspace=$(git rev-parse --show-toplevel 2>/dev/null); then
+  printf '%s\n' 'SERR MCP requires a trusted qtwo_bench project checkout as its working directory.' >&2
+  exit 1
+fi
+if [[ ! -f "$workspace/go.mod" ]] || ! rg -q '^module github\.com/jeisenman/q2_bench$' "$workspace/go.mod"; then
+  printf '%s\n' 'SERR MCP requires the qtwo_bench Go module.' >&2
+  exit 1
+fi
+exec go -C "$workspace" run ./cmd/serr-mcp --workspace "$workspace"

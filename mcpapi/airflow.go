@@ -11,7 +11,8 @@ import (
 )
 
 type airflowAPI struct {
-	source *airflow.Source
+	source            *airflow.Source
+	configurationPath string
 }
 
 type listFailuresInput struct {
@@ -64,22 +65,18 @@ func newAirflowAPI(configurationPath string) (*airflowAPI, error) {
 	if configurationPath == "" {
 		configurationPath = "configurations.yaml"
 	}
-	us, err := airflow.LoadConnection(configurationPath, airflow.ProdUS, nil)
+	source, err := airflow.NewProductionSource(configurationPath)
 	if err != nil {
 		return nil, err
 	}
-	ca, err := airflow.LoadConnection(configurationPath, airflow.ProdCA, nil)
-	if err != nil {
-		return nil, err
-	}
-	source := airflow.NewSource([]airflow.RegionConfig{
-		{Region: prodsupport.US01, Credentials: us},
-		{Region: prodsupport.CA02, Credentials: ca},
-	}, nil)
-	return &airflowAPI{source: source}, nil
+	return &airflowAPI{source: source, configurationPath: configurationPath}, nil
 }
 
 func addAirflowTools(server *mcp.Server, api *airflowAPI) {
+	mcp.AddTool(server, &mcp.Tool{
+		Name:        "check_airflow_connection",
+		Description: "Verify read access with one bounded DAG listing in a configured Airflow environment.",
+	}, api.checkConnection)
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "list_failed_task_instances",
 		Description: "List failed Airflow task instances ending after a UTC cutoff.",
@@ -104,6 +101,26 @@ func addAirflowTools(server *mcp.Server, api *airflowAPI) {
 		Name:        "get_task_instance_state",
 		Description: "Read the current state of one exact Airflow task instance.",
 	}, api.getTaskInstanceState)
+}
+
+type airflowConnectionInput struct {
+	Environment airflow.Environment `json:"environment" jsonschema:"alpha, staging, produs, or prodca"`
+}
+
+func (a *airflowAPI) checkConnection(
+	ctx context.Context, _ *mcp.CallToolRequest, input airflowConnectionInput,
+) (*mcp.CallToolResult, map[string]bool, error) {
+	switch input.Environment {
+	case airflow.Alpha, airflow.Staging, airflow.ProdUS, airflow.ProdCA:
+	default:
+		return nil, nil, fmt.Errorf("environment must be alpha, staging, produs, or prodca")
+	}
+	ctx, cancel := context.WithTimeout(ctx, 4*time.Second)
+	defer cancel()
+	if err := airflow.CheckConnection(ctx, a.configurationPath, input.Environment); err != nil {
+		return nil, nil, err
+	}
+	return nil, map[string]bool{"connected": true}, nil
 }
 
 func (a *airflowAPI) listFailures(

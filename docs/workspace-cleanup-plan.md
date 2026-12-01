@@ -112,5 +112,5 @@ The four original reports were removed after their backups were verified.
 
 Future ticket worktrees use `~/ra/<repository>/.worktrees/<ticket-key>`.
 No ticket was supplied, so this cleanup does not create a new ticket checkout.
-The ticket-worktree skill defines creation and reuse. Do not convert linked
+The [ticket checkout procedure](../src/workspaces/data_engineering/skills/resources/actions/ticket/references/worktree.md) defines creation and reuse. Do not convert linked
 worktrees into fresh clones or delete primary repositories as part of cleanup.

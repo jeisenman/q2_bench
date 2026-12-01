@@ -99,12 +99,43 @@ The remaining five Andrew PRs were already in batch 1.
 4. Which additional library, infrastructure, eventing and service checks apply?
 5. Which replies change applicability or separate preferences from defects?
 
+### 4. Added Michael PRs
+
+[Analysis](review-batches/04-michael.md): 96 PRs, 319 entries.
+
+1. Which business meaning, field, type, null and schema rules are supported?
+2. Which DAG, client, date, version and backfill rules are supported?
+3. Which regression, Alpha and downstream evidence did reviewers require?
+4. Which additional library, service and infrastructure checks apply?
+5. Which replies, preferences, author claims and bot comments qualify the rules?
+
+### 5. Newest Jordan PR and final reconciliation
+
+[Analysis](review-batches/05-final-coverage.md): one newly discovered PR and
+one comment, plus a final review of the consolidated dataset and guidance.
+
+1. Do the five input subsets cover exactly 746 PRs and 3,440 entries, without overlap or omissions, and is the newest PR represented?
+2. Does each checklist group have five questions, repository routing and retained evidence targets?
+3. Are final decisions, author/bot claims and sparse evidence qualified without universalizing historical advice?
+4. Does the workflow cover spec, regression, findings, stopping conditions and authority boundaries?
+5. Are there actionable defects or unsupported completion claims in this change?
+
+The final agent reported no actionable findings. It independently reconciled
+all five input subsets and confirmed that comment contents match the consolidated
+corpus; new identifier fields enrich records without changing comment text.
+It verified all 95 questions in 19 groups, routing for all 14 repositories,
+retained evidence targets and local links. The newest repair PR is covered by
+group K, with its pending cloud proof explicitly retained. Runtime behavior
+was not validated by this historical review.
+
 ## Checklist and current conventions
 
 Use the [repository checklist](../skills/sdlc/code-review/references/repository-checklist.md)
-through [sdlc-code-review](../skills/sdlc/code-review/SKILL.md). It selects questions
+through [Review](../skills/sdlc/review/SKILL.md). It selects questions
 by repository and changed component and assigns groups of five. Every selected
 question records pass, finding, not applicable with a reason, or blocked.
+There are 95 questions in 19 groups of five. The dataset's `review_guidance`
+metadata links this ledger and the checklist for future consumers.
 
 The current di-pipelines `pull_request_template.md` was fetched from the default
 branch and compared with local content. Its Git blob is

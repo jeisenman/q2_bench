@@ -1,6 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync,realpathSync} from 'node:fs';
 import {createState,configDraft,applyConfiguration,draftItem,applyItem,resolveConflict,refreshConnection} from './web/model.mjs';
+
+const plugin=JSON.parse(readFileSync(new URL('../plugins/data-engineering/plugin.json',import.meta.url),'utf8'));
+const previewState=()=>createState(plugin);
+
+test('plugin lists the four SERR stages in order and both harnesses resolve their source',()=>{
+  const state=previewState();
+  assert.deepEqual(state.skills.map(skill=>skill.title),['Spec','Execute','Review','Reflect']);
+  assert.equal(state.communication,'Slack');
+  for (const skill of state.skills) {
+    const source=new URL(`../${skill.source}`,import.meta.url);
+    assert.match(readFileSync(source,'utf8'),new RegExp(`^---\\nname: serr-${skill.id}\\n`));
+    for (const host of ['.codex','.claude']) {
+      const installed=new URL(`../${host}/skills/serr-${skill.id}/SKILL.md`,import.meta.url);
+      assert.equal(realpathSync(installed),realpathSync(source));
+    }
+    for (const name of skill.allowed) assert.ok(state.tools.some(tool=>tool.id===name));
+  }
+});
 
 test('configuration draft is isolated and a failed endpoint keeps the applied value',()=>{
   const state=createState(), key='CAAIRFLOWPASSWORD', before=state.saved[key];
@@ -33,7 +52,7 @@ test('failed plugin checks preserve the installed tool and draft without releasi
 });
 
 test('conflict denial retains the whole prior version and acceptance installs the complete candidate',()=>{
-  const state=createState(), skill=state.skills[0], original=structuredClone(skill);
+  const state=previewState(), skill=state.skills[0], original=structuredClone(skill);
   draftItem(state,'skills',skill.id,{...skill,instructions:'Revised sample instructions.'});
   const release=applyItem(state,'skills',skill.id,'conflict');
   assert.equal(release.conflict,true);
@@ -49,7 +68,7 @@ test('conflict denial retains the whole prior version and acceptance installs th
 });
 
 test('unknown allowlist entries cannot be applied and mock refresh is labeled',()=>{
-  const state=createState(), skill=state.skills[0];
+  const state=previewState(), skill=state.skills[0];
   draftItem(state,'skills',skill.id,{...skill,allowed:['unknown_tool']});
   assert.throws(()=>applyItem(state,'skills',skill.id),/unknown tool/);
   refreshConnection(state,'adls-alpha');
@@ -60,7 +79,7 @@ test('unknown allowlist entries cannot be applied and mock refresh is labeled',(
 });
 
 test('a pending installation conflict cannot be displaced by another release',()=>{
-  const state=createState(), first=state.skills[0], second=state.skills[1];
+  const state=previewState(), first=state.skills[0], second=state.skills[1];
   draftItem(state,'skills',first.id,{...first,description:'First changed description.'});
   applyItem(state,'skills',first.id,'conflict');
   const pending=structuredClone(state.pendingRelease);

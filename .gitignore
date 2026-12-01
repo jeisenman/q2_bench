@@ -17,6 +17,6 @@ configurations.yaml
 !configurations.yaml.example
 
 # Local-only production deployment procedures.
-/src/workspaces/data_engineering/skills/actions/dep/
+/src/workspaces/data_engineering/skills/resources/actions/dep/
 /.claude/skills/dep/
 /.codex/skills/dep/

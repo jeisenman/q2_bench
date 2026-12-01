@@ -17,6 +17,9 @@ COPY workflowharness ./workflowharness
 COPY workflows ./workflows
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /q2-mcp ./cmd/q2-mcp
 
+FROM registry.k8s.io/kubectl:v1.36.1@sha256:d08f476d04d0e30f426f06bc6ff6c38913aaa4591943046b77e2f74a72d3611c AS kubectl-download
+
+
 FROM debian:bookworm-slim
 
 RUN apt-get update \
@@ -27,6 +30,7 @@ RUN apt-get update \
 
 WORKDIR /workspace
 COPY --from=build /q2-mcp /usr/local/bin/q2-mcp
+COPY --from=kubectl-download /bin/kubectl /usr/local/bin/kubectl
 USER agentbench
 ENTRYPOINT ["q2-mcp"]
 CMD ["--server", "prod-support", "--transport", "streamable-http", "--host", "0.0.0.0"]

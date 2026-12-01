@@ -4,6 +4,8 @@ import {renderIntegration} from './integration.mjs';
 import {renderHarness} from './harness.mjs';
 import {hydrateIcons,toast,closeModal} from './ui.mjs';
 
+let plugin=null;
+let pluginUnavailable=false;
 let state=createState();
 const view=document.getElementById('view');
 const renderers={configuration:renderConfiguration,integration:renderIntegration,harness:renderHarness};
@@ -37,7 +39,14 @@ document.querySelectorAll('[data-tab]').forEach(button=>{
     if(next!==null&&!state.busy){event.preventDefault();tabs[next].focus();navigate(tabs[next].dataset.tab);}
   });
 });
-document.getElementById('reset-preview').addEventListener('click',()=>{const tab=state.tab;state=createState();state.tab=tab;redraw();toast('Preview reset. All sample changes were discarded.');});
+document.getElementById('reset-preview').addEventListener('click',()=>{
+  const tab=state.tab;
+  state=createState(plugin);
+  state.tab=tab;
+  state.pluginUnavailable=pluginUnavailable;
+  redraw();
+  toast('Preview reset. All sample changes were discarded.');
+});
 document.getElementById('modal-close').addEventListener('click',()=>{if(!state.busy){closeModal();redraw();}});
 document.getElementById('modal').addEventListener('close',()=>{if(!document.getElementById('modal').open)redraw();});
 window.addEventListener('hashchange',()=>{const tab=location.hash.slice(1);if(renderers[tab])navigate(tab);});
@@ -54,3 +63,13 @@ hydrateIcons();redraw();
 fetch('/api/status').then(response=>{if(!response.ok)throw new Error('Preview status unavailable');return response.json();}).then(status=>{
   document.getElementById('server-status').textContent=status.mode==='mock'&&!status.realSecrets&&!status.realExecution?'Go server · read-only mock API':'Unexpected preview mode';
 }).catch(()=>{document.getElementById('server-status').textContent='Preview API unavailable';});
+fetch('/api/plugin').then(response=>{
+  if(!response.ok)throw new Error('Plugin catalog unavailable');
+  return response.json();
+}).then(catalog=>{
+  plugin=catalog;
+  state.skills=structuredClone(plugin.skills);
+  state.communication=plugin.communication;
+}).catch(()=>{pluginUnavailable=true;state.pluginUnavailable=true;}).finally(()=>{
+  if(state.tab==='harness'&&!state.busy)redraw();
+});

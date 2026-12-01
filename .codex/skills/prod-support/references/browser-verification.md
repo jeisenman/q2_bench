@@ -123,3 +123,30 @@ If a step is blocked, report `Chrome verification unavailable` for that
 region in the developer message. In the Data Internal block, mark it `Ongoing`
 and add the nested line `Chrome verification unavailable`. Never report
 `Good`, `Clear`, or all clear for that region.
+
+## Visible log and recovery evidence
+
+Match exact task identities and logs from typed connectors with both regional
+UI inventories. If Kubernetes access or `kubectl` is unavailable, use the
+delegated Chrome inspection for the evidence the UI can show. Reconcile it
+with the exact task and run. Report missing pod or overlap evidence and
+continue the Airflow investigation within the authorized scope.
+
+In each displayed failed-task log, use Command-F to find
+`Distinctness validation failed for`. Inspect every match and its dataset
+name. Verify the downstream failure, exact dataset, upstream producer, and
+producer run before selecting a rerun.
+
+Look up the full provisioned client UUID in the local Resource Discovery
+client directory first. Use the Resource Discovery browser console if the
+entry is missing or ambiguous. Verify the full UUID and target production
+PLApp environment. A staging entry, Airflow region, client name, or partial
+UUID does not establish production routing.
+
+When independent screen inspections or a browser-control procedure require
+delegation, keep at most three agents active and retain one incident ledger.
+Reconcile all evidence before production action. The EventBus pacing rule
+applies across agents. Before a repeated agent, implementation, review, or
+retry cycle, confirm the objective and success measure, intended change,
+component dependencies, and required systems with the user. Obtain their
+confirmation of that scope before starting the cycle.

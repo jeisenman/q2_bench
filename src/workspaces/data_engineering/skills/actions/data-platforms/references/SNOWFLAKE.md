@@ -38,7 +38,11 @@ locations include:
 - `de-jobs/src/datamart/jobs/data_explorer/` for Data Studio queries;
 - `dags/precisionlender/dags/snowflake_*.py` for Airflow orchestration.
 
-Inspect the source to identify the database, schema, table, join keys, and
+Use `PL_DATA_STUDIO` as the default database when the request and source do
+not specify a database. Use an explicit database or one established by the
+source when available. Fully qualify every Snowflake table, including joined
+tables, as `DATABASE.SCHEMA.TABLE` so the query does not depend on the session
+database. Inspect the source to identify the schema, table, join keys, and
 date fields. Do not guess object names from an Airflow task name.
 
 ## Generate the notebook
@@ -47,7 +51,7 @@ Call `make_snowflake_notebook` with a read-only statement and a bounded result:
 
 ```json
 {
-  "statement": "SELECT * FROM DATABASE.SCHEMA.TABLE ORDER BY UPDATED_AT DESC",
+  "statement": "SELECT * FROM PL_DATA_STUDIO.SCHEMA.TABLE ORDER BY UPDATED_AT DESC",
   "environment": "staging",
   "limit": 100
 }

@@ -1,10 +1,15 @@
 # Harness preview
 
 Architecture: `harnessapp` serves embedded `web/` files and a typed, fixed
-status response. `cmd/de-harness` owns loopback binding, HTTP limits, and bounded
+status response and SERR catalog. `cmd/de-harness` owns loopback binding, HTTP limits, and bounded
 shutdown. This is a standalone HTTP preview, not an MCP server.
 
-Dependencies: Go standard library only. The declarative preview bundle is
+The command runs a one-pass terminal startup workflow before serving. It
+probes configured MCP sessions, then checks the private local SQLite goal
+database. Keep provider checks read-only and terminal status free of raw
+provider responses. Keep connection errors independent of goal processing.
+
+Dependencies: Go standard library and the embedded Data Engineering catalog. The declarative preview bundle is
 `plugins/data-engineering/plugin.json`. It does not load secrets or register
 real adapters, background workers, factory execution, or release operations.
 

@@ -2,7 +2,38 @@
   "name": "Data Engineering",
   "version": "0.1.0-preview",
   "mode": "mock",
-  "description": "Declarative fixture for the localhost interface preview.",
+  "description": "Data Engineering preview for the SERR lifecycle.",
+  "communication": "Slack",
+  "skills": [
+    {
+      "id": "spec", "title": "Spec", "kind": "Skill",
+      "description": "Agree on measurable behavior, risks, and tests using targeted lookups.",
+      "source": "src/workspaces/data_engineering/skills/sdlc/spec/SKILL.md",
+      "allowed": ["lookup_resources", "make_adls_notebook", "make_databricks_notebook"],
+      "instructions": "Record the objective and regression checks. Look up relevant PRs, deployment memory, and lineage. Record each resource, why it is needed, and its access status."
+    },
+    {
+      "id": "execute", "title": "Execute", "kind": "Skill",
+      "description": "Implement the accepted spec, verify behavior, and support learning.",
+      "source": "src/workspaces/data_engineering/skills/sdlc/execute/SKILL.md",
+      "allowed": ["get_dag_status", "get_task_log", "query_oms", "make_adls_notebook", "make_databricks_notebook"],
+      "instructions": "Implement within the agreed scope. Run baseline, candidate, and regression checks. Confirm the iteration limit, stop conditions, and required permissions before a repeated cycle."
+    },
+    {
+      "id": "review", "title": "Review", "kind": "Skill",
+      "description": "Check the diff and evidence and request the user's final decision.",
+      "source": "src/workspaces/data_engineering/skills/sdlc/review/SKILL.md",
+      "allowed": [],
+      "instructions": "Compare the diff and validation with the spec. Record findings and unresolved risks. Give the user the evidence for the final decision in Slack."
+    },
+    {
+      "id": "reflect", "title": "Reflect", "kind": "Skill",
+      "description": "Record corrections and reusable lessons and suggest harness changes.",
+      "source": "src/workspaces/data_engineering/skills/sdlc/reflect/SKILL.md",
+      "allowed": [],
+      "instructions": "Use the task record and authorized conversation evidence to map decisions to stages. Record what worked, why it worked, and which conditions matter."
+    }
+  ],
   "capabilities": [
     {"name": "Configuration", "status": "mock preview", "realExecution": false},
     {"name": "Integration", "status": "mock preview", "realExecution": false},

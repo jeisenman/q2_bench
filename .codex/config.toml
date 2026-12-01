@@ -1,6 +1,10 @@
 # Project-scoped Codex MCP configuration for the data-engineering harness.
 # Codex loads this file only when the project is trusted.
 
+# Direction is the primary chat. Bounded tasks use the native custom agents.
+model = "gpt-6.2-astra"
+model_reasoning_effort = "medium"
+
 [mcp_servers.airflow]
 command = "go"
 args = ["-C", "/Users/jeisenman/ra/qtwo_bench", "run", "./cmd/q2-mcp", "--server", "airflow"]

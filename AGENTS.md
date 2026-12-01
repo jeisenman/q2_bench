@@ -1,4 +1,10 @@
 Repository instructions
+Model roles
+Use the direction model for scope, decisions, and conflicting evidence. Delegate
+bounded implementation to `workhorse` and independent discovery, notebook work,
+and defined procedures to `courier`. Accept verified results without repeating
+the work. Keep the user’s explicit role selections and authorization in scope.
+
 Mission
 Build a reliable, typed Go SDK and MCP API for agent workloads. Prefer simple packages, explicit contracts, bounded operations, and deterministic behavior. Python is restricted to Databricks notebooks and the minimal Databricks SDK bridge.
 

@@ -1,11 +1,12 @@
-import {configFields, connections, tools, skills} from './fixtures.mjs';
+import {configFields, connections, tools} from './fixtures.mjs';
 
-export function createState() {
+export function createState(plugin=null) {
   return {
     tab:'configuration', busy:false, saved:Object.fromEntries(configFields.map(f=>[f.key,f.value])), configDrafts:{},
     configFilter:{search:'',service:'all',environment:'all'}, integrationFilter:{search:'',service:'all',environment:'all',status:'all'},
     harnessFilter:'all', configOutcome:'success', releaseOutcome:'pass', fields:structuredClone(configFields),
-    connections:structuredClone(connections), tools:structuredClone(tools), skills:structuredClone(skills),
+    connections:structuredClone(connections), tools:structuredClone(tools), skills:structuredClone(plugin?.skills ?? []),
+    communication:plugin?.communication ?? '',
     itemDrafts:{}, installedVersion:'0.1.0-preview', releasedVersion:'0.1.0-preview', releaseNumber:0,
     pendingRelease:null, activity:[], workerEnabled:false, workerRefreshedAt:null,
   };

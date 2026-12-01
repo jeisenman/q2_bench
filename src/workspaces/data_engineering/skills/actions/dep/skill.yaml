@@ -1,0 +1,8 @@
+schema_version: 1
+id: dep
+workspace: data_engineering
+display_name: Data Engineering Production Deploy
+summary: Plan, execute, and verify approved production data-engineering deployments.
+harnesses:
+  - claude
+  - codex

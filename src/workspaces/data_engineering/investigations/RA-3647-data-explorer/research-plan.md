@@ -62,7 +62,7 @@ pages available; unrelated results were excluded from this investigation.
   and scoped repository reads. No runtime DAG or data query was executed.
 - Notebooks: no notebook needed for this source pass. A later reviewed read-only
   Snowflake notebook can inspect the client and tenant rows and bounded data
-  availability. Load `remote-data` and its Snowflake guide before generating it;
+  availability. Load `data-platforms` and its Snowflake guide before generating it;
   specify the environment explicitly and execute only on approved compute.
 - Baseline: [BankUnited PR 2968](https://github.com/precisionlender/di-pipelines/pull/2968)
   also added one client-list entry. This is a source-change example, not proof of
@@ -116,7 +116,7 @@ pages available; unrelated results were excluded from this investigation.
 | 4 | Infrastructure owner reviews GitLab `pl-data-studio/infrastructure`, correct environment's `thoughtspot_beta_clients`, plan and pipeline | Per runbook, creates `PL_C17C8B87-AC7A-49D2-AFC4-D8BBA2E86D95` role and the org's `sf-data-studio` connection. GitLab state was not inspected. |
 | 5 | Plan `thoughtspot_setup_version_control` after connection validation | Requires the connection before GUID mapping and GitHub configuration. |
 | 6 | Coordinate a template copy scoped to the new org | Runbook warns against broad `thoughtspot_sync_metadata_version_control`; do not trigger it for this request. |
-| 7 | Inspect required client datasets; use `remote-data` for bounded reads | RA-3647 requires Snowflake data; create a separate ingestion ticket if absent. |
+| 7 | Inspect required client datasets; use `data-platforms` for bounded reads | RA-3647 requires Snowflake data; create a separate ingestion ticket if absent. |
 | 8 | Kausik provisions the requested user and verifies role/content access | Explicit ownership in RA-3647; org creation alone is not user provisioning. |
 
 The runbook's `qds_4990_backfill.py` is absent from current master. Current

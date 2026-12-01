@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "serr",
+  "version": "0.1.0",
+  "description": "Spec, Execute, Review, and Reflect for qtwo_bench, with daily routines and career job commands.",
+  "author": { "name": "QTwo Bench" },
+  "keywords": ["sdlc", "data-engineering"]
+}

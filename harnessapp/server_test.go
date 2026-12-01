@@ -6,6 +6,8 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+
+	deplugin "github.com/jeisenman/q2_bench/plugins/data-engineering"
 )
 
 func TestStatus(t *testing.T) {
@@ -29,6 +31,17 @@ func TestStatus(t *testing.T) {
 	}
 }
 
+func TestPluginCatalog(t *testing.T) {
+	response := httptest.NewRecorder()
+	Handler().ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/api/plugin", nil))
+	if response.Code != http.StatusOK || response.Header().Get("Content-Type") != "application/json" {
+		t.Fatalf("unexpected plugin response: %d %v", response.Code, response.Header())
+	}
+	if response.Body.String() != deplugin.Manifest() || !json.Valid(response.Body.Bytes()) {
+		t.Fatal("plugin route must return the embedded JSON manifest")
+	}
+}
+
 func TestReadOnlyRoutes(t *testing.T) {
 	handler := Handler()
 	for _, test := range []struct {
@@ -41,6 +54,7 @@ func TestReadOnlyRoutes(t *testing.T) {
 		{http.MethodGet, "/harness.html", http.StatusOK},
 		{http.MethodHead, "/", http.StatusOK},
 		{http.MethodHead, "/api/status", http.StatusOK},
+		{http.MethodHead, "/api/plugin", http.StatusOK},
 		{http.MethodGet, "/api", http.StatusNotFound},
 		{http.MethodGet, "/api/config", http.StatusNotFound},
 		{http.MethodGet, "/.env", http.StatusNotFound},
@@ -51,6 +65,7 @@ func TestReadOnlyRoutes(t *testing.T) {
 		{http.MethodGet, "/%2e%2e/.env", http.StatusNotFound},
 		{http.MethodGet, "/missing.html", http.StatusNotFound},
 		{http.MethodPost, "/api/status", http.StatusMethodNotAllowed},
+		{http.MethodPost, "/api/plugin", http.StatusMethodNotAllowed},
 		{http.MethodPut, "/api/config", http.StatusMethodNotAllowed},
 		{http.MethodDelete, "/", http.StatusMethodNotAllowed},
 	} {

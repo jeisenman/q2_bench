@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+codex_binary=$1
+shift
+
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
+if [[ $# == 0 ]]; then
+  exec go -C "$root" run ./cmd/serr-career daily open --workspace "$root" --codex "$codex_binary"
+fi
+
+if [[ ${1:-} == serr && ${2:-} == daily ]]; then
+  shift 2
+  exec go -C "$root" run ./cmd/serr-career daily "$@" --workspace "$root" --codex "$codex_binary"
+fi
+
+if [[ ${1:-} == serr && ${2:-} == run-now ]]; then
+  shift 2
+  exec go -C "$root" run ./cmd/serr-career run-now "$@"
+fi
+
+exec "$codex_binary" -c 'plugins."serr@qtwo-bench".enabled=true' "$@"

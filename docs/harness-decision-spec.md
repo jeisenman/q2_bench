@@ -1,5 +1,8 @@
 # Harness platform decision spec
 
+> The [SERR lifecycle](../src/workspaces/data_engineering/skills/sdlc/README.md)
+> supersedes this document's Factory workflow and command proposals.
+
 Status: design in progress. Updated November 24, 2026.
 
 This document records the user's accepted design decisions as grilling
@@ -121,7 +124,7 @@ needed, and continue through the agreed completion workflow. The requested
 **Proposed companion command:** `/factory spec ticket RA-1234`, which ends
 after the agreed specification and connection preflight without coding.
 These are application command contracts; the current dashboard has no slash
-command parser. The repository's [factory skill](../src/workspaces/data_engineering/skills/sdlc/factory/SKILL.md)
+command parser. The repository's [SERR lifecycle](../src/workspaces/data_engineering/skills/sdlc/README.md)
 defines the orchestration procedure.
 
 The agreed flow is:
@@ -148,7 +151,7 @@ Each ticket also has its own Git worktree under the owning repository:
 `~/ra/<repository>/.worktrees/<ticket-key>`, for example
 `~/ra/di-pipelines/.worktrees/RA-1234`. A dedicated worktree skill will own
 creation, safe reuse, and lifecycle checks; see the
-[ticket-worktree skill](../src/workspaces/data_engineering/skills/sdlc/ticket-worktree/SKILL.md).
+[ticket worktree procedure](../src/workspaces/data_engineering/skills/resources/actions/ticket/references/worktree.md).
 This is an explicit design choice
 for factory ticket isolation; the current design session stays on its branch.
 
@@ -201,8 +204,8 @@ the remaining work.
 Before every deployment, check the current daily Deployments/Alpha Usage
 thread in Slack's `#data-internal`. Do not deploy over another user's work.
 Unknown availability is not proof that Alpha is free. See the maintained
-[deployment procedure](../src/workspaces/data_engineering/skills/actions/deploy/SKILL.md)
-and [coordination rules](../src/workspaces/data_engineering/skills/actions/deploy/references/alpha-coordination.md).
+[deployment procedure](../src/workspaces/data_engineering/skills/resources/actions/deploy/SKILL.md)
+and [coordination rules](../src/workspaces/data_engineering/skills/resources/actions/deploy/references/alpha-coordination.md).
 Deployment approval does not authorize sending Slack messages.
 
 ## Evidence and present implementation

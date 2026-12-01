@@ -8,6 +8,8 @@ import (
 	"net/http"
 	"path"
 	"strings"
+
+	deplugin "github.com/jeisenman/q2_bench/plugins/data-engineering"
 )
 
 //go:embed web
@@ -52,6 +54,13 @@ func Handler() http.Handler {
 			_ = json.NewEncoder(w).Encode(Status{
 				Mode: "mock", Plugin: Plugin{Name: "Data Engineering", Version: "0.1.0-preview"},
 			})
+			return
+		}
+		if r.URL.Path == "/api/plugin" {
+			w.Header().Set("Content-Type", "application/json")
+			if r.Method == http.MethodGet {
+				_, _ = w.Write([]byte(deplugin.Manifest()))
+			}
 			return
 		}
 		if r.URL.Path == "/api" || strings.HasPrefix(r.URL.Path, "/api/") {

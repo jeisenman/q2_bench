@@ -38,9 +38,9 @@ uv --version
 docker compose version
 ```
 
-Data-engineering procedures live in `src/workspaces/data_engineering/skills/actions/`;
-lifecycle skills live in `src/workspaces/data_engineering/skills/sdlc/`.
-Harness copies keep flat paths in `.claude/skills/` and `.codex/skills/`.
+Data-engineering procedures live in `src/workspaces/data_engineering/skills/resources/actions/`.
+The four [SERR stages](src/workspaces/data_engineering/skills/sdlc/README.md) use
+flat entry paths in `.claude/skills/` and `.codex/skills/`.
 
 ## Common steps
 
@@ -284,7 +284,7 @@ must obtain the approved `dep` skill bundle through the internal channel and
 place it in:
 
 ```text
-src/workspaces/data_engineering/skills/actions/dep/
+src/workspaces/data_engineering/skills/resources/actions/dep/
 .claude/skills/dep/
 .codex/skills/dep/
 ```

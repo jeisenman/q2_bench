@@ -1,7 +1,7 @@
 # Three-tab localhost scaffold
 
 This is the working interface preview for the
-[application spec](harness-application-spec.md). It does not invoke the factory.
+[SERR harness](serr-harness.md) and its tool catalog.
 
 ## Run
 
@@ -17,6 +17,28 @@ and relaunch the command after changing Go or frontend files.
 
 The original connection-only mock remains separate on port 4173 when running.
 Port 4174 serves the new three-tab application scaffold.
+
+## Terminal startup
+
+Startup checks each connection in `.mcp.json` and prints one line per result.
+Airflow and OMS also use bounded authenticated reads through MCP. A check
+marked “provider access unverified” verified the MCP protocol and tool listing
+only. Desktop app connectors such as Slack need their own configured bridge
+before this command can check them. Connection failures do not stop startup.
+
+The final pipeline uses `[✓]` for complete, `[ ]` for incomplete, and `[x]`
+for errors. The app uses the goal saved for the current day. If no goal is
+saved, it shows up to five earlier goals and suggests revisiting the most
+recent one. Save a goal explicitly to use it as today's priority.
+
+```bash
+go run ./cmd/de-harness --check-only
+go run ./cmd/de-harness --set-goal 'Review and approve the SERR rollout'
+```
+
+The goal database requires `sqlite3` on PATH and defaults to the ignored
+`var/harness/daily-goals.sqlite3`. Override the file with `--goal-db`, the
+calendar time zone with `--timezone`, or the MCP file with `--mcp-config`.
 
 ## Configuration
 
@@ -43,7 +65,7 @@ persistence, and service authentication are not implemented in this scaffold.
 
 ## Harness
 
-- Tools appear before skills and the editable PR-filing agent example.
+- Tools appear before the four SERR skills, in lifecycle order.
 - Edit descriptions, Go real/mock examples, JSON schemas, skill instructions,
   and declared connector-tool allowlists. Closed editors retain drafts.
 - Review a diff before Apply. Choose a passing release, failed mock contracts,
@@ -55,9 +77,7 @@ persistence, and service authentication are not implemented in this scaffold.
   an agent. No implementation example is evaluated or compiled.
 
 Builds, mock contracts, releases, distribution, and MCP recreation shown in
-the UI are simulations. They do not modify the declarative plugin fixture or
-repository files. The factory, real sandbox executor, deployments, worktree
-creation, GitHub pushes, and PR filing are not connected.
+the UI are simulations. Edits are stored in browser memory for the session.
 
 ## Structure and checks
 
@@ -72,8 +92,7 @@ node --test harnessapp/model_test.mjs
 uv run python scripts/check.py
 ```
 
-`GET /api/status` declares mock mode, with real secrets, real execution, and
-factory execution disabled. Other API routes are absent and mutation requests
-are rejected. Source files, directory listings, and `.env` are not served.
+`GET /api/status` declares mock mode. `GET /api/plugin` returns the embedded
+preview skill catalog. The server rejects mutation requests.
 Browser layout and click verification require the browser plugin; report that
 limit if it is unavailable. State tests do not replace rendered browser QA.

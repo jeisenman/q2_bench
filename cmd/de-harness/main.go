@@ -1,4 +1,4 @@
-// Command de-harness serves the local, mock-only Data Engineering preview.
+// Command de-harness checks local connections and serves the Data Engineering preview.
 package main
 
 import (
@@ -6,12 +6,14 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"log"
 	"net"
 	"net/http"
 	"os"
 	"os/signal"
 	"strconv"
+	"strings"
 	"syscall"
 	"time"
 
@@ -20,16 +22,49 @@ import (
 
 func main() {
 	addr := flag.String("addr", "127.0.0.1:4174", "loopback IP and port for the mock preview")
+	connections := flag.String("mcp-config", ".mcp.json", "MCP connections to check")
+	goalPath := flag.String("goal-db", "var/harness/daily-goals.sqlite3", "local SQLite daily goal database")
+	zone := flag.String("timezone", "America/New_York", "IANA time zone for daily goals")
+	goal := flag.String("set-goal", "", "save today's goal and exit")
+	checkOnly := flag.Bool("check-only", false, "run startup checks and exit without serving the preview")
 	flag.Parse()
 	if flag.NArg() != 0 {
 		log.Fatal("unexpected arguments; use --addr 127.0.0.1:4174")
 	}
+	location, err := time.LoadLocation(*zone)
+	if err != nil {
+		log.Fatal("invalid goal time zone: select an IANA time zone such as America/New_York")
+	}
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	db := goalDB{path: *goalPath}
+	day := time.Now().In(location)
+	if *goal != "" {
+		if err := db.save(ctx, day, *goal); err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("[✓] Daily goal saved for %s\n", day.Format(time.DateOnly))
+		return
+	}
+	if *checkOnly {
+		runStartup(ctx, os.Stdout, *connections, db, day)
+		return
+	}
 	if err := validateAddress(*addr); err != nil {
 		log.Fatal(err)
 	}
-	if err := serve(*addr); err != nil {
+	if err := serve(ctx, *addr, func() {
+		runStartup(ctx, os.Stdout, *connections, db, day)
+	}); err != nil {
 		log.Fatal(err)
 	}
+}
+
+func runStartup(ctx context.Context, out io.Writer, config string, db goalDB, day time.Time) {
+	fmt.Fprintln(out, "[ ] Connections --> [ ] Daily goal --> [ ] Prioritize")
+	stages := []string{logConnections(ctx, out, config)}
+	stages = append(stages, logGoals(ctx, out, db, day)...)
+	fmt.Fprintln(out, strings.Join(stages, " --> "))
 }
 
 func validateAddress(addr string) error {
@@ -48,18 +83,21 @@ func validateAddress(addr string) error {
 	return nil
 }
 
-func serve(addr string) error {
+func serve(ctx context.Context, addr string, startup func()) error {
 	listener, err := net.Listen("tcp", addr)
 	if err != nil {
 		return fmt.Errorf("cannot start preview: %w; choose another loopback port with --addr", err)
+	}
+	defer listener.Close()
+	startup()
+	if ctx.Err() != nil {
+		return nil
 	}
 	server := &http.Server{
 		Handler: harnessapp.Handler(), ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout: 10 * time.Second, WriteTimeout: 10 * time.Second,
 		IdleTimeout: 30 * time.Second, MaxHeaderBytes: 16 << 10,
 	}
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-	defer stop()
 	done := make(chan struct{})
 	go func() {
 		select {

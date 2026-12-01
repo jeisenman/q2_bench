@@ -1,0 +1,156 @@
+# Alpha field validation
+
+Use Alpha to validate branch behavior with bounded source-data evidence and an
+exact downstream rerun plan.
+
+Qualify the source before deployment. Use `deploy` to plan and record the
+component stages, deploy the exact branch commit, and verify successful stage
+completion. Select an Airflow run that started after every required stage
+completed.
+
+Run only jobs in the recorded test scope. For a production action, use the
+separately authorized deployment or production-support scope. Review the
+dry-run selection for each Airflow clear. Existing authorization covers
+actions within the recorded scope.
+
+Use the [Alpha test procedure](../procedure.md) for data planning and
+iteration limits. Before deployment, give `deploy` the expected producer and
+consumers, dataset version, field changes, and paths from
+`git diff --name-only <target-branch>...HEAD`. Check the active DAG references
+against the [di-pipelines deployment procedure](../../deploy/references/di-pipelines.md).
+
+Use this workflow when a `di-pipelines` branch adds or changes dataset fields.
+
+### 1. Find non-null source evidence
+
+Load and follow the `data-platforms` skill for the approved, read-only Databricks
+workflow.
+
+Use declarations to trace the source. Do not guess its path:
+
+1. Find the active DAG task and follow its `job_reference`.
+2. Read the resource, path convention, file name, format, and dataset version.
+3. Resolve the Alpha client partition and datastore from `di-scheduling`.
+4. Pin one client and a bounded UTC window.
+5. Generate and review a read-only Databricks SOURCE notebook.
+6. Retain the generated `source_sha256`.
+7. Run the exact source on an approved existing cluster.
+8. Retrieve bounded JSON evidence through the Jobs API.
+
+Aggregate by run date and return:
+
+- total row count;
+- non-null count for every new field;
+- non-zero count when zero differs from missing;
+- source file count;
+- Databricks parent and task run IDs.
+
+After you derive the exact input frame, use this aggregation pattern:
+
+```python
+from pyspark.sql import functions as F
+
+aggregates = [F.count(F.lit(1)).alias("row_count")]
+for field in FIELDS:
+    populated = F.col(field).isNotNull() & (F.trim(F.col(field)) != "")
+    aggregates.extend(
+        [
+            F.sum(F.when(populated, 1).otherwise(0)).alias(f"{field}__non_null"),
+            F.sum(F.when(F.col(field).cast("double") != 0.0, 1).otherwise(0)).alias(
+                f"{field}__non_zero"
+            ),
+        ]
+    )
+
+daily = frame.groupBy("_run_date").agg(*aggregates).orderBy("_run_date")
+```
+
+Choose a date where every required field has at least one non-null row. If no
+date qualifies, stop and identify which condition applies:
+
+- no run files in the window;
+- missing client directory;
+- fields absent from the source schema;
+- fields present but null;
+- upstream deployment or data-generation failure.
+
+Do not rerun downstream tasks without suitable source evidence.
+
+### 2. Record source evidence
+
+Write exact counts and dates to `deployment.md`:
+
+```markdown
+| Field | Run date | Rows | Non-null | Non-zero | Notes |
+|---|---|---:|---:|---:|---|
+| NewBalance | 2026-09-23 | 155 | 155 | 10 | Source CSV v1.3 |
+```
+
+Also record:
+
+- resolved ADLS path pattern without credentials;
+- client ID and UTC window;
+- Databricks parent and task run IDs;
+- whether every row or only some rows populated each field;
+- schema drift between run files.
+
+Keep restricted evidence in approved internal storage. Use redacted summaries
+for human-facing records.
+
+### 3. Plan and execute the recursive downstream rerun
+
+Identify the exact producer task in the post-deployment Alpha DAG run.
+Preserve task-group prefixes, for example:
+
+```text
+ra_group.get_relationship_aggregate_balances
+```
+
+Dry-run Airflow's clear-task API with:
+
+```json
+{
+  "dag_run_id": "<dag-run-id>",
+  "task_ids": ["<fully-qualified-producer-task-id>"],
+  "dry_run": true,
+  "include_downstream": true,
+  "include_upstream": false,
+  "include_future": false,
+  "include_past": false,
+  "only_failed": false,
+  "only_running": false,
+  "reset_dag_runs": true
+}
+```
+
+`include_downstream=true` recursively selects descendants.
+`only_failed=false` is intentional for this Alpha workflow because previously
+successful consumers may need recomputation with the new fields.
+
+Before execution:
+
+1. Verify the producer task used the newly deployed code.
+2. Review every task returned by the dry run.
+3. If the recursive selection contains unrelated report, delivery, or client
+   tasks, dry-run an explicit list of the approved task IDs with
+   `include_downstream=false`. Stop if the available tool cannot scope the clear.
+4. Record the selection in `deployment.md`.
+5. Confirm that the selected DAG, run, starting task, and downstream tasks
+   remain within the authorized testing scope.
+
+Repeat the approved dry-run request with `dry_run=false`. Never add upstream,
+past, or future runs. Monitor all selected
+tasks to terminal states. Record their outcomes and relevant failed-task logs
+in `deployment.md`.
+
+## Completion criteria
+
+The test is complete when:
+
+- the `deploy` skill recorded the exact commit and successful required stages;
+- the selected DAG run started after deployment;
+- remote-data evidence proves the fields are present and non-null;
+- the recursive downstream selection was reviewed and within the authorized scope;
+- rerun outcomes are recorded.
+
+Pass the recorded test evidence to code review and File PR.

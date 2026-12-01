@@ -13,4 +13,5 @@
 - [Databricks outbound targets](data-engineering-outbound.md)
 - [User configuration](user-configuration.md)
 - [Connection setup and MCP endpoints](connections.md)
+- [SERR harness and routines rollout](serr-harness.md)
 - [Databricks operating procedure](../src/workspaces/data_engineering/skills/actions/data-platforms/references/DATABRICKS.md)

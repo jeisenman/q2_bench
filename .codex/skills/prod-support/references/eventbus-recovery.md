@@ -80,6 +80,14 @@ and verify the page's selected option value against the full provisioned ID.
 
 ## Browser resends and pacing
 
+When the user requests the production support report before remediation,
+prepare it first. Post the report only with authorization.
+
+For one verified and authorized batch, the
+[browser snippet](../scripts/resend_one_batch.js) submits that batch and
+leaves the result visible for inspection. Apply all routing, recoverability,
+authorization, pacing, and read-back requirements below.
+
 Use Chrome browser-tab control and current visible page state. Delegate manual resends to a GPT-6.1 Terra agent. Prefer an
 existing authenticated tab. If you cannot create a new tab, navigate from
 an available existing tab before you ask the user to open the destination.

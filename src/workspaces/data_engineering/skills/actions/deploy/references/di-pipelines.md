@@ -132,7 +132,7 @@ the feature branch. Record the intended deployment before you change Azure:
 ```
 
 The deploy skill owns the change, scope, and pipeline-stage sections. The
-`code-test` skill appends source-data and rerun evidence after deployment.
+`test` skill appends source-data and rerun evidence after deployment.
 Never put credentials, customer names, raw rows, or unbounded logs in this
 file.
 

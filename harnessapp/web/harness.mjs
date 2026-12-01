@@ -11,10 +11,11 @@ export function renderHarness(root,state,redraw) {
     ${state.pendingRelease?`<section class="panel"><div class="panel-heading"><div><h2>${state.pendingRelease.status==='pending'?'Installation paused':'Local edit kept'}</h2><p class="panel-description">Released preview ${escape(state.pendingRelease.version)} · installed ${escape(state.installedVersion)} · ${state.pendingRelease.status==='pending'?'mock conflict awaits your decision':'previous version retained; draft is still editable'}</p></div>${state.pendingRelease.status==='pending'?'<button class="button" id="review-conflict">Review conflict</button>':pill('No partial update','green')}</div></section>`:''}
     <div class="section-heading"><span class="section-icon">${icon('code')}</span><div><h2>Tools</h2><p class="panel-description">Typed interfaces. Clear descriptions. Matching real and mock contracts.</p></div><select id="tool-service" aria-label="Filter tools by service" style="margin-left:auto"><option value="all">All services</option>${[...new Set(state.tools.map(t=>t.service))].map(s=>`<option ${state.harnessFilter===s?'selected':''}>${escape(s)}</option>`).join('')}</select></div>
     <div class="catalog-grid">${visible.map(t=>toolCard(t,state)).join('')}</div>
-    <div class="section-heading"><span class="section-icon">${icon('book')}</span><div><h2>Skills</h2><p class="panel-description">Use each skill on its own. The declared allowlist controls its tool choices.</p></div>${pill(`${state.skills.length} skills & agents`)}</div>
+    <div class="section-heading"><span class="section-icon">${icon('book')}</span><div><h2>SERR skills</h2><p class="panel-description">${state.communication?`Task communication uses ${escape(state.communication)}.`:''}</p></div></div>
+    ${state.skills.length?'':`<p role="status">${state.pluginUnavailable?'Plugin catalog unavailable.':'Loading lifecycle skills.'}</p>`}
     <div class="catalog-grid">${state.skills.map(s=>skillCard(s,state)).join('')}</div>
     ${activityPanel(state.activity)}
-    <p class="notice">Implementation snippets, allowlists, tests, releases, and installation state are editable examples held in this page only. They are not the repository's live tool definitions. Factory orchestration is not connected.</p>`;
+    <p class="notice">This preview simulates tool calls, skill edits, releases, and installation state.</p>`;
   root.oninput=null;
   root.onchange=event=>{if(event.target.id==='release-outcome')state.releaseOutcome=event.target.value;if(event.target.id==='tool-service'){state.harnessFilter=event.target.value;redraw();}};
   root.onclick=event=>{
