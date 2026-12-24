@@ -1,0 +1,29 @@
+import DeliveryToPromise
+open D2P
+#print axioms filter3_filter3
+#print axioms filterAccountLevel_eq_spec
+#print axioms deposits_eq_spec
+#print axioms coreReshaping_eq_spec
+#print axioms enrich_eq_spec
+#print axioms runD2P_eq_spec
+#print axioms reportingPath_eq_spec
+#print axioms leftJoin_length_ge
+#print axioms leftJoin_length_eq
+#print axioms leftJoin_map_fst
+#print axioms optMatches_null_key
+#print axioms enrich_keeps_rows
+#print axioms enrich_length_eq
+#print axioms representative_exactly_one
+#print axioms no_opportunity_dropped
+#print axioms afterTypeLevel_keeps
+#print axioms afterTypeLevel_length
+#print axioms normalize_into_buckets
+#print axioms normalize_passthrough
+#print axioms convertToLong_buckets
+#print axioms interest_bearing_shared
+#print axioms exit_missing_any
+#print axioms exit_no_core
+#print axioms exit_no_opportunities
+#print axioms exit_stale
+#print axioms early_exit_no_report
+#print axioms report_empty

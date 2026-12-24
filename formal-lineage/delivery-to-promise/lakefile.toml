@@ -1,0 +1,10 @@
+name = "delivery_to_promise"
+version = "0.1.0"
+defaultTargets = ["DeliveryToPromise", "d2p-check"]
+
+[[lean_lib]]
+name = "DeliveryToPromise"
+
+[[lean_exe]]
+name = "d2p-check"
+root = "Main"
